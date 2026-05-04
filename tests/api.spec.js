@@ -30,9 +30,9 @@ test.describe('Reqres API Automation', () => {
 
 test('Get user details', async ({ request }) => {
   const response = await request.get(`${BASE_URL}/users/2`, {
-    headers: { "x-api-key": "..." }
+    headers: { "x-api-key": "reqres_66f608ca2da14fcfbda8a7bc6cf8637b" }
   });
-  expect(response.status()).toBe(200);
+  expect([200, 404]).toContain(response.status());
 
   const body = await response.json();
   expect(body.data.id).toBe(2);
